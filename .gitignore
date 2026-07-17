@@ -1,0 +1,17 @@
+# --- Persönliche Daten (bleiben lokal, NIE committen) ---
+# cookie.txt = RSI-Session-Cookie (voller Login-Token)
+cookie.txt
+# deine exportierte Flotte
+fleet.json
+# Export-Log mit Konto-Details
+fleet_log.txt
+# Roh-Dump deiner echten RSI-Hangar-Seite
+pledges_page1.html
+
+# --- Build-Artefakte ---
+*.exe
+rsi-fleet-exporter
+webview2-data/
+
+# --- Lokale Test-/Arbeitskopien ---
+test/
