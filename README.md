@@ -83,6 +83,32 @@ rsi-fleet-exporter.exe -cookie "@cookie.txt" -ua "..." -dump
 → speichert `pledges_page1.html` (lokal, nicht im Repo). Damit lässt sich der Parser
 (`parsePledges` in `main.go`) an die aktuelle DOM anpassen.
 
+## Code Signing (signierte Release-Builds)
+
+Damit Windows/SmartScreen keine „unbekannter Herausgeber"-Warnung zeigt, kann die
+`.exe` mit einem Authenticode-Zertifikat signiert werden. Dafür gibt es `build.ps1`:
+
+```powershell
+# Nur bauen
+.\build.ps1
+
+# Bauen + signieren (SHA-256 + RFC-3161-Zeitstempel, danach Verifikation)
+.\build.ps1 -Sign
+```
+
+- Das Zertifikat wird **nicht** mitgeliefert. `build.ps1` lädt es aus dem Windows-
+  Zertifikatspeicher (`Cert:\CurrentUser\My`); der private Schlüssel verlässt den
+  Rechner nie. Ohne `-Thumbprint` wird automatisch das erste gültige Code-Signing-
+  Zertifikat mit privatem Schlüssel gewählt.
+- Voraussetzung: `signtool.exe` (Windows SDK) — `winget install Microsoft.WindowsSDK`.
+- **Cloud-/Token-Zertifikate** (z. B. Certum SimplySign): Vor dem Signieren die
+  Anbieter-App (SimplySign Desktop) öffnen und einloggen, damit der Schlüssel
+  geladen ist. Erst dann findet `signtool` das Zertifikat.
+
+Der Zeitstempel sorgt dafür, dass die Signatur auch nach Ablauf des Zertifikats
+gültig bleibt. Signierte Binaries werden nur als GitHub-Release verteilt, nicht
+im Repo eingecheckt (`*.exe` steht in `.gitignore`).
+
 ## Aufbau
 
 | Datei | Zweck |
